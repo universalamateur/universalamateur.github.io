@@ -1,7 +1,8 @@
 ---
 title: "Who Gets to Build the Next Model?"
-date: 2026-12-21
-draft: true
+date: 2026-12-22
+draft: false
+canonicalURL: "https://universalamateur.gitlab.io/post/who-gets-to-build-the-next-model/"
 tags: ["AI", "distillation", "governance", "competition"]
 summary: "I’d require frontier AI labs to sell research and distillation access to their direct competitors. I’m less sure how much of their research bill I should pay."
 images: ["/images/eisenhower-atoms-for-peace-1953.jpg"]
