@@ -3,7 +3,7 @@ title: "Who Gets to Build the Next Model?"
 date: 2026-12-21
 draft: true
 tags: ["AI", "distillation", "governance", "competition"]
-summary: "I think frontier AI labs should have to sell research and distillation access to their direct competitors. I’m quite happy to go to the back of the queue."
+summary: "I’d require frontier AI labs to sell research and distillation access to their direct competitors. I’m less sure how much of their research bill I should pay."
 images: ["/images/eisenhower-atoms-for-peace-1953.jpg"]
 locale: "en_US"
 showtoc: false
@@ -15,59 +15,75 @@ I missed a fairly obvious customer. Your competitor.
 
 *I work for OpenAI as an Applied AI Engineer. These are my personal views. I’d apply everything I’m proposing here to my employer.*
 
-On 18 December, [Anthropic’s Sam McCandlish announced](https://www.anthropic.com/news/expanding-safeguards-ai-research) that starting with its next Opus model, the company plans to block assistance with research on pretraining large language models. Reading through the list, I got stuck on one word. Tokenizers.
+On 18 December, [Anthropic’s Sam McCandlish announced](https://www.anthropic.com/news/expanding-safeguards-ai-research) restrictions on using Claude to research how to train large language models. I’ve been following [the people posting their subscription cancellations under #DeClaude](https://officechai.com/ai/declaude-anthropic/). Reading through the list of things Anthropic would block, I got stuck on one word. Tokenizers.
 
-Say I want to find out how much it costs to teach a small language model Greek. A tokenizer splits the text into the units the model processes. With a different tokenizer I might get the same Greek newspaper article into considerably fewer tokens. Would I get an equally good model for less money? I’d have to train it both ways and find out.
+Say I run a small Greek company and want to train a language model from scratch. A tokenizer splits the text into pieces called tokens. In the first stage of training, pretraining, I teach the model to predict the next token.
 
-As I read the announcement, helping me design that experiment falls squarely within the restriction. The size of my model makes no difference. Anthropic says its apps will switch to an earlier model for blocked work. API developers can opt in to that fallback.
+The [Llama-Krikri team](https://aclanthology.org/2025.findings-emnlp.268.pdf#page=4) compared their tokenizer with the one in Llama 3.1 8B. On the same Greek text they averaged 1.65 tokens per word instead of 2.73. That’s about 40% fewer tokens with a larger vocabulary. Would I get an equally good model for less money? I’d have to train it both ways and find out.
 
-I suspect quite a few of the people [saying they’ve cancelled their subscriptions over #DeClaude](https://officechai.com/ai/declaude-anthropic/) will be back when the next impressive Claude model comes out.
+I’d like Claude to help me design that experiment. The restriction applies even to a model as small as mine.
 
-Anthropic says it has already changed how it trains publicly released models to slow their improvement at certain kinds of AI research. Its internal research models are exempt from those limits. If I can use my best model to help me build its successor and you have to use my previous model for the same job, how many generations before you can no longer catch up?
+On 21 December [Anthropic released Opus 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). It says that in the Claude apps, if an automated check flags my request, Opus 5.5 takes over and I get a notice. API developers can opt in to the fallback. Sonnet 5.6 has no such check.
+
+Anthropic says it also trained both models to limit their improvement at this sort of work. Its internal research models are exempt from these particular restrictions.
+
+If I can use my best model to help me build its successor and you have to use my previous model for the same job, how many generations before you can no longer catch up?
 
 ## The part I’d happily put at the back of the queue
 
-I’d require frontier labs to offer two APIs, both open to accredited researchers, including direct commercial competitors.
+I’d make it a legal requirement for frontier labs to offer two APIs to accredited researchers, including direct commercial competitors. Yes, I’d require OpenAI to sell that access to Anthropic. And vice versa.
 
-Yes, I’d require OpenAI to sell that access to Anthropic. And vice versa. For an approved experiment I’d expect access to the capabilities the lab uses for the same work internally. Otherwise I’ve just legislated the right to buy last year’s model.
+With the **research API** I could get help designing the experiment, writing the code and figuring out why the results look odd. I’ll rent my own GPUs. Once your researchers can use a model for that work, I’d expect my approved team to be able to use it too.
 
-With the **research API** I could get help designing the experiment, writing the code and figuring out why the results look odd. I could finish the whole exercise without a single answer from Claude ending up in my training data.
+I want to fit as much code into one request as your team can and have the same tools to run it. If your team can get a million replies overnight and the rate limit you’ve sold me stretches them over a month, what exactly have I bought?
 
-Now I want a model I can run locally to answer questions in Greek. I have the questions. I pay to have a much more capable model answer them. I check the answers and use the good ones to train mine. That’s one form of **distillation**.
+Now I want a model my customers can run locally to answer questions in Greek. I have the questions. I pay to have a much more capable model answer them. I check the answers and use the good ones to train mine. That’s one form of **distillation**.
 
-[Anthropic describes distillation](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) as a legitimate technique in the same article in which it reports large-scale extraction through fraudulent accounts. Its [commercial terms, section D.4](https://www.anthropic.com/legal/commercial-terms), restrict using the service to build competing products, including training competing models, without express approval. [OpenAI’s usage policies](https://openai.com/policies/usage-policies/) prohibit using its models or outputs to supply training data or feedback for alternatives to its models or services, subject to exceptions expressly allowed by the applicable agreement.
+I’d need the **distillation API** and a licence to do that. That includes giving your model two answers and training mine on its preference. I could throw away every word your model wrote and still have used it to train a competitor.
 
-On the application for the **distillation API** I’d like to be able to spell out what I intend to do. If this works, I’m going to sell my model to some of your customers.
+[Anthropic describes distillation](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) as a legitimate technique in its account of large-scale extraction through fraudulent accounts. Its [commercial terms, section D.4](https://www.anthropic.com/legal/commercial-terms), restrict using the service to build competing products, including training competing models, without express approval.
 
-That’s the licence I want to buy. You can prohibit that use on your regular API. You can keep your model weights. Charge me for the work, make a profit and by all means put my batch at the back of the queue. If you have spare capacity at three in the morning, be my guest.
+[OpenAI’s usage policies](https://openai.com/policies/usage-policies/) prohibit using its models or outputs to supply training data or feedback, including rankings, for alternatives to its models or services, unless the [applicable agreement](https://openai.com/policies/services-agreement/) expressly allows it.
+
+You can keep your model weights. For a batch of a million answers in Greek I’m quite happy to go to the back of the queue. Run it at three in the morning. Give me a delivery date and pay for the extra capacity to finish the job if you miss it. I’d quite like an answer to my debugging question while I’m still sitting at the keyboard.
 
 I made that sound fairly simple [on LinkedIn](https://www.linkedin.com/posts/falko-sieverding-universalamateur_declaude-share-7540770573279485952-vVDU/). Try writing the invoice.
 
 ## Who pays for the experiments that failed?
 
-Having paid for all the experiments that went nowhere, you finally have a model worth selling. Along comes Falko, waits until he knows which model works, pays for a couple of nights of inference and competes with you. Even at a very healthy margin on those two nights, why would you finance the next round of experiments? For that matter, why would I?
+Having paid for all the experiments that went nowhere, you finally have a model worth selling. Along comes Falko, waits until he knows which model works, pays for a couple of nights of generating answers and sells his model to some of your Greek customers. Even at a very healthy margin on those two nights, why would you finance the next round of experiments? I now have every incentive to wait for you to do it again.
 
 In [Verizon v. Trinko](https://www.law.cornell.edu/supct/html/02-682.ZO.html) the US Supreme Court raised precisely that objection to compulsory sharing. Congress had imposed specific obligations on telecoms providers to give competitors access. The Court rejected the antitrust claim against Verizon over the way it provided that access. I’d want legislators to write the obligation for AI explicitly.
 
-And before anybody, myself included, gets too enthusiastic about Bell Labs, the 1956 consent decree required Bell to license thousands of patents royalty-free. [Martin Watzinger and his co-authors](https://www.aeaweb.org/articles?id=10.1257/pol.20190086) found a lasting increase in follow-on innovation only **outside** telecommunications.
+And before anybody, myself included, gets too enthusiastic about Bell Labs, the 1956 consent decree required Bell to license its existing patents royalty-free. [Martin Watzinger and his co-authors](https://www.aeaweb.org/articles?id=10.1257/pol.20190086) found a lasting increase in follow-on innovation only **outside** telecommunications.
 
 With a licence to use a patent I still have to build the thing myself. I’m asking you to keep a service running for me.
 
-I’d let you include a share of the cost of developing the model in the licence fee. Publish how you allocate that cost, what you charge for running the job and how you calculate your margin. Let an independent auditor check the figures against your books. Give me a delivery date I can hold you to. I’m quite happy to be last in the queue, provided the queue moves.
+Say you bill me €10,000 for the million answers. I’ve made up the figures. €2,000 to run the job, €6,000 towards developing the model and €2,000 profit. I still have to pay people to weed out the rubbish, train and test my model and support it on my customers’ hardware.
 
-Now assume my little company is your first customer. How much of your research budget do I get to pay for? Divide it by the number of customers you have today and I might as well give up. Divide it by the number you hope to have in five years and you carry the risk. Publishing the calculation makes it possible to argue about it. It doesn’t make the price fair.
+Publish how you calculated each amount and let an independent auditor check your books. Before I pay my €6,000 I’d like to see how much you’ve already recovered through ordinary sales and what share you allocated to your own use.
 
-I’d have governments buy allocations for universities, independent researchers and smaller companies. I’d also want to know how much of that research budget ended up with the very companies whose head start I’m complaining about.
+Say I’m your first distillation customer. Divide the outstanding development cost by the number of distillation customers you have today and I might as well give up. Divide it by the number you hope to have in five years and you carry the risk. And if you reserve capacity for the other customers and they never turn up, who pays for that?
 
-I still want to compel access. I can [read the paper describing the Transformer](https://arxiv.org/abs/1706.03762) and build on the work the authors published. A great deal of what made the frontier labs possible came from people sharing their research. If only a handful of companies can afford the tools to pursue the next idea at anything approaching the same speed, that concentration of research power is reason enough for me to regulate. I don’t need an emergency.
+I don’t know what a fair price is. I’d have governments buy allocations for universities, independent researchers and smaller companies. I’d also like to know how much of the public research budget I’ve just diverted to the very companies whose head start I’m complaining about.
 
-One way of finding out how far off I am would be to give independent teams the same published result to reproduce, with and without access to the tools a frontier lab uses internally. Compare how long it takes them and what they spend on compute. If an open-weight model gets me there just as quickly and cheaply, I’ll have a hard time justifying the regulator’s bill.
+I still want to compel access. I can [read the paper describing the Transformer](https://arxiv.org/abs/1706.03762) and build on the work the authors published. A great deal of what made the frontier labs possible came from people sharing their research. If a handful of companies can now decide how fast their competitors get to do research, that’s reason enough for me to regulate.
+
+[METR ran a small experiment](https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/) in which developers got either Fable 5 or Opus 4.6 to help them speed up a fine-tuning script. The differences looked substantial. Neither of the two main results was statistically significant.
+
+I’d try a series of unpublished problems with three equally experienced teams. Give one the research API, another the fallback in Claude (Opus 5.5) and the third the best open-weight model it can download and run. Swap tools for each new problem. Agree on a quality target and compare time and cost, including salaries, API bills, compute and failed runs.
+
+The Llama-Krikri team used Gemma 2 to generate a dataset of questions and answers totalling 189 million tokens. What would I gain by paying for the distillation API?
+
+I’d give my Greek company the same budget twice, once with a licensed frontier model as the teacher and once with the best open-weight teacher we can afford. Have Greek speakers judge the answers blind on questions we kept out of training. I might happily pay for the research API and save myself the distillation fee.
 
 ## Who gets to read my logs?
 
 In [Renting Your Own Accountability](/post/renting-your-own-accountability/) I worried about having to ask my supplier for the evidence I owe an auditor. In this case the evidence might include every unpublished idea I’ve tried, down to the ones I’ve already figured out don’t work. Imagine how much time I could save a competitor by handing over that list.
 
-I’d verify who’s behind each application and require logging on both APIs. I’d be fairly annoyed if my supplier’s research department got to read those logs.
+I’d verify each applicant, log requests and replies on both APIs and put the encrypted logs in independent custody. Record every inspection and set a deadline for deletion.
+
+That still leaves my supplier processing my prompts. I’d want an auditor to check who can see live requests, what ends up in caches and debugging traces and when it gets deleted. Your research department has no business reading any of it.
 
 {{< figure src="/images/eisenhower-atoms-for-peace-1953.jpg" width="1280" alt="Dwight D. Eisenhower speaks at a lectern beneath the UN emblem, facing rows of delegates in the General Assembly hall." caption="UN General Assembly, 8 December 1953. [Preisdent Eisenhower delivers Atoms for Peace proposal](https://www.flickr.com/photos/nrcgov/14678902765/) (original title). U.S. Nuclear Regulatory Commission, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Photograph unchanged." >}}
 
@@ -75,26 +91,34 @@ What I like about Eisenhower’s [Atoms for Peace speech](https://www.iaea.org/a
 
 Read [Articles II, III and XII of the IAEA Statute](https://www.iaea.org/about/statute). Helping countries do peaceful research is part of the job. So is guarding against military use of the assistance the agency provides. Its inspection powers depend on the projects and agreements it oversees. It has no general authority to walk into any laboratory in the world and stop the work.
 
-I’d want governments to give a new international AI agency a dual mandate. It would accredit applicants and independently assess the risks of their projects. Its inspectors should check whether the research API actually lets me run the experiment I got approved for. They should also be able to inspect my work and equivalent work inside the frontier lab, sample confidential prompts and answers without advance notice and stop a dangerous project, even one financed by a government.
+I’d want a new international AI agency to accredit applicants and assess the risks of their projects. Its inspectors should be able to sample prompts and answers without advance notice, both at my little Greek company and inside the frontier lab doing equivalent work.
 
-I’d keep the records separate from the supplier’s research teams, log every inspection and set a deadline for deleting the records. I’d want an independent appeal against a refusal. And if getting accredited takes a year and a legal department, I’ve just written a regulation that my employer can afford and the little Greek company can’t.
+Give me a receipt with the model used and timestamps for request and reply. If I’ve spent a month waiting, that’s what I’d take to my elected representative. I want a legal right to have an inspector compare my receipts with yours.
 
-I’d give the major powers permanent seats. No country gets a veto. I have no idea how you get both the US and China to sign that agreement.
+[Anthropic says it gave six people from METR](https://www.anthropic.com/news/an-update-on-independent-evaluators) roughly the same access to internal tools as its own risk assessment teams, with exclusions including customer data. I’d go further. Governments would have to enforce the agency’s order to stop a dangerous project, including one they’d financed themselves.
+
+I’d give the major powers permanent seats on the governing board. No country gets a veto. I have no idea how you get both the US and China to sign that agreement.
+
+I’d want an independent tribunal to hear appeals against refusals. And if getting accredited takes a year and a legal department, I’ve just written a regulation that my employer can afford and the little Greek company can’t.
 
 ## The experiment that works
 
-We have examples of controlled access already. [Anthropic’s Project Glasswing](https://www.anthropic.com/glasswing) gave selected organisations access to Mythos Preview for defensive security work. [OpenAI piloted Trusted Access for Cyber](https://openai.com/index/trusted-access-for-cyber/) for verified defenders. Neither example answers the question that worries me most.
+[Anthropic’s Project Glasswing](https://www.anthropic.com/glasswing) gave selected organisations access to Mythos Preview for defensive security work. [OpenAI piloted Trusted Access for Cyber](https://openai.com/index/trusted-access-for-cyber/) for verified defenders. Assume we know exactly who’s in a university research group and what they’re working on.
 
-Suppose a perfectly respectable university team figures out how to train a model just as capable with half the compute and publishes the paper over breakfast. Good luck taking that paper back.
+McCandlish makes a point about how quickly a discovery can spread. Suppose our university group figures out how to train an equally capable model with half the compute and publishes the paper over breakfast. By the afternoon, groups that couldn’t afford to train that model yesterday might be able to afford it. Good luck taking that paper back.
 
-This is where I think McCandlish has the better argument. Anthropic can keep a discovery to itself while it tests the consequences. Once the university publishes, everybody else gets to decide what to do with it. Anthropic also says it’s testing a 14-day wait before using new frontier models for capabilities research and supports mandatory waiting periods for frontier developers, itself included.
+This is where I think McCandlish has the better argument. Anthropic can keep a discovery to itself while it tests the consequences. Even if you can’t prevent a discovery, delaying it by six months might buy you six months to prepare for it.
 
-I’d refuse a project up front if it materially increased the risk of someone developing biological or nuclear weapons. For some projects I’d allow the experiment in a controlled environment and require a separate decision before the trained model could leave it.
+What I struggle with is who gets to spend those six months doing research and who gets to spend them waiting.
+
+Anthropic has tried a 14-day wait for some of its own research and [supports mandatory delays for all frontier developers](https://www.anthropic.com/news/expanding-safeguards-ai-research), itself included. Have a look at [Example 28 of its published rules for that trial](https://assets.claude.com/cc7421e93110db606b0674a071fc50a947456496.pdf#page=11). Even during the wait, Anthropic allowed its own researchers to distil into less advanced models.
+
+I’d refuse a project up front if it materially increased the risk of someone developing biological or nuclear weapons. For some projects I’d allow the experiment in a controlled environment and require a separate decision before the trained model or the paper could leave it.
 
 I still haven’t figured out what to do if the dangerous result is an idea the researcher can remember on the way home.
 
-Please don’t pretend that prohibiting the work on an API will stop people trying. I’d much rather have the Greek company tell an independent inspector exactly what it’s trying to do. For that to make any sense, there has to be a realistic chance of getting a yes.
+I do know what I’d put on the application form.
 
-If a restriction gets in the way of your research, take one real experiment to your elected representative. Show them what you wanted to do, how far you got with an older model and what safeguards you’d accept to finish the job. Ask them to put that option into law.
+*I intend to compete with my supplier.*
 
-I want to be able to put *I intend to compete with my supplier* on the application form and still get approved.
+I expect that application to have a reasonable chance of being approved.
