@@ -1,13 +1,13 @@
 image: debian:bookworm-slim
 
 variables:
-  HUGO_VERSION: "0.160.0"
+  HUGO_VERSION: "0.172.4"
   GIT_SUBMODULE_STRATEGY: recursive
 
 pages:
   before_script:
     - apt-get update && apt-get install -y --no-install-recommends wget ca-certificates
-    - wget -q -O hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+    - wget -q -O hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
     - dpkg -i hugo.deb
     - hugo version
   script:
@@ -21,7 +21,7 @@ pages:
 test:
   before_script:
     - apt-get update && apt-get install -y --no-install-recommends wget ca-certificates
-    - wget -q -O hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+    - wget -q -O hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
     - dpkg -i hugo.deb
   script:
     - hugo --minify

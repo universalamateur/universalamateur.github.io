@@ -18,26 +18,34 @@ The result you can find on [Universalamateur.net](https://Universalamateur.net/)
 
 ### Requirements for local work
 
-Install Git and Hugo, then pull the repo if it exists, otherwise clone it.
-Then in the repo directory we update the git submodule for the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme.
+Install Git and Hugo 0.172.4. Initialize the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) submodule after cloning, and update it after pulling a changed theme pin.
 
 #### MacOS
 
 ```bash
 brew install hugo git
-git -C Universalamateur.gitlab.io pull || git clone https://gitlab.com/Universalamateur/Universalamateur.gitlab.io.git
-cd Universalamateur.gitlab.io
-git submodule update --init --recursive
+hugo version
 ```
 
-#### Linux x86
+Homebrew tracks the current Hugo release. Use the [Hugo 0.172.4 release](https://github.com/gohugoio/hugo/releases/tag/v0.172.4) to match CI if Homebrew installs a different version.
+
+#### Debian and Ubuntu (amd64)
 
 ```bash
-sudo apt install git hugo -y
-git -C Universalamateur.gitlab.io pull || git clone https://gitlab.com/Universalamateur/Universalamateur.gitlab.io.git
-cd Universalamateur.gitlab.io
-git submodule update --init --recursive
+sudo apt install git wget
+wget https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.deb
+sudo apt install ./hugo_0.172.4_linux-amd64.deb
+hugo version
 ```
+
+#### Clone the repository
+
+```bash
+git clone --recurse-submodules https://gitlab.com/UniversalAmateur/universalamateur.gitlab.io.git
+cd universalamateur.gitlab.io
+```
+
+For an existing checkout, run `git pull` followed by `git submodule update --init --recursive`.
 
 ### Starting a local Hugo Webserver
 

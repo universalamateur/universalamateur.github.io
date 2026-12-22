@@ -1,5 +1,5 @@
 baseURL = "https://universalamateur.gitlab.io/"
-languageCode = "en-us"
+locale = "en-US"
 title = "Universalamateur"
 theme = "PaperMod"
 paginate = 10
@@ -69,15 +69,10 @@ I’m an applied AI engineer at OpenAI. I write about the software I build, from
     name = "rss"
     url = "/index.xml"
 
-  [params.fuseOpts]
-    isCaseSensitive = false
-    shouldSort = true
-    location = 0
-    distance = 1000
-    threshold = 0.4
-    minMatchCharLength = 0
+  [params.search]
+    fields = ["title", "permalink", "summary", "content"]
+    caseSensitive = false
     limit = 10
-    keys = ["title", "permalink", "summary", "content"]
 
   [params.cover]
     hidden = false
