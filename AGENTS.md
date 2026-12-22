@@ -23,7 +23,7 @@ Theme is a git submodule — must be initialized before building:
 git submodule update --init --recursive
 ```
 
-Hugo **0.160.0 extended** is required (pinned in both `.gitlab-ci.yml` and `.github/workflows/hugo.yml`).
+Use Hugo **0.172.4** for local builds. Both `.gitlab-ci.yml` and `.github/workflows/hugo.yml` install the standard Linux amd64 package.
 
 ## Content
 
@@ -34,9 +34,9 @@ Hugo **0.160.0 extended** is required (pinned in both `.gitlab-ci.yml` and `.git
 
 ## Config
 
-- Site config is `hugo.toml` (not `config.toml` — the README references `config.toml` but that is historical).
+- Site config is `hugo.toml`.
 - `baseURL` is set to the GitLab Pages URL; GitHub Actions overrides it with `--baseURL` at build time.
-- JSON output is enabled on the home page for PaperMod's Fuse.js search.
+- PaperMod builds its search index from the home page's JSON output.
 
 ## CI/CD
 
