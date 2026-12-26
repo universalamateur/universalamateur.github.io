@@ -20,10 +20,10 @@ pages:
 
 test:
   before_script:
-    - apt-get update && apt-get install -y --no-install-recommends wget ca-certificates
+    - apt-get update && apt-get install -y --no-install-recommends wget ca-certificates python3
     - wget -q -O hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
     - dpkg -i hugo.deb
   script:
-    - hugo --minify
+    - python3 scripts/check_pages.py
   rules:
     - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH

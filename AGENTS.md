@@ -35,7 +35,7 @@ Use Hugo **0.172.4** for local builds. Both `.gitlab-ci.yml` and `.github/workfl
 ## Config
 
 - Site config is `hugo.toml`.
-- `baseURL` is set to the GitLab Pages URL; GitHub Actions overrides it with `--baseURL` at build time.
+- `hugo.toml` sets the canonical URL. GitHub Actions builds with its own `--baseURL` for navigation and assets, then runs `scripts/canonicalize_mirror.py` for discovery metadata.
 - PaperMod builds its search index from the home page's JSON output.
 
 ## CI/CD

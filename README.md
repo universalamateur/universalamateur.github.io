@@ -47,6 +47,16 @@ cd universalamateur.gitlab.io
 
 For an existing checkout, run `git pull` followed by `git submodule update --init --recursive`.
 
+### Check both production builds
+
+Use Hugo 0.172.4 and Python 3.11 or newer. Run these commands from the repository root.
+
+```bash
+python3 scripts/check_pages.py
+```
+
+The primary URL comes from `hugo.toml`. Both builds use it for canonical links, social previews, structured data, RSS and sitemaps. GitHub keeps its own navigation, search, assets and alias redirects. The GitLab branch test builds both sites without publishing either one.
+
 ### Starting a local Hugo Webserver
 
 ```bash
